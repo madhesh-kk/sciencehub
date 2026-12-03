@@ -42,6 +42,8 @@ export default function CartCheckoutFlow({ user, cart, amount, onPaymentSuccess,
 
   const handlePaymentSuccess = async (paymentResponse) => {
     try {
+      console.log("Payment successful, saving order...", paymentResponse);
+      
       const formattedAddress = `${address.name}, ${address.street}, ${address.city} - ${address.pincode} (Phone: ${address.phone})`;
       const payload = {
         username: user.username || "Guest",
@@ -53,20 +55,28 @@ export default function CartCheckoutFlow({ user, cart, amount, onPaymentSuccess,
         cart,
       };
 
+      console.log("Sending order payload:", payload);
+      console.log("Order endpoint:", apiConfig.endpoints.orders);
+
       const res = await fetch(apiConfig.endpoints.orders, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
+      const responseText = await res.text();
+      console.log("Order response status:", res.status);
+      console.log("Order response body:", responseText);
+
       if (!res.ok) {
-        throw new Error("Failed to save order data");
+        throw new Error(`Order save failed (${res.status}): ${responseText}`);
       }
 
+      console.log("Order saved successfully!");
       onPaymentSuccess(paymentResponse);
     } catch (err) {
-      alert("Failed to save order data: " + err.message);
-      console.error(err);
+      console.error("Payment error:", err);
+      alert("Payment completed but failed to save order: " + err.message);
     }
   };
 
