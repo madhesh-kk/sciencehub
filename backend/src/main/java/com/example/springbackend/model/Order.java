@@ -22,6 +22,10 @@ public class Order {
     
     @Column(name = "user_address")
     private String userAddress;
+    
+    @Column(name = "amount")
+    private Double amount;
+    
     // Getters and setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -37,4 +41,6 @@ public class Order {
     public void setPaymentId(String paymentId) { this.paymentId = paymentId; }
     public String getUserAddress() { return userAddress; }
     public void setUserAddress(String userAddress) { this.userAddress = userAddress; }
+    public Double getAmount() { return amount; }
+    public void setAmount(Double amount) { this.amount = amount; }
 }
